@@ -1,0 +1,62 @@
+[package]
+name = "kevin-wallet-worker"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Fail-closed encrypted wallet mailbox for Cloudflare Workers"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+cloudflare = ["dep:worker", "dep:console_error_panic_hook", "dep:getrandom"]
+browser = [
+    "dep:js-sys",
+    "dep:wasm-bindgen",
+    "dep:wasm-bindgen-futures",
+    "dep:web-sys",
+    "dep:getrandom",
+]
+
+[dependencies]
+base64 = "0.22"
+cellmembrane-types = { path = "../cellmembrane-types" }
+chacha20poly1305 = "0.10"
+console_error_panic_hook = { version = "0.1", optional = true }
+ed25519-dalek = { version = "2", default-features = false, features = ["alloc"] }
+getrandom = { version = "0.2", features = ["js"], optional = true }
+hkdf = "0.12"
+js-sys = { version = "0.3", optional = true }
+p256 = { version = "0.13", features = ["ecdsa"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+rsa = { version = "0.9", default-features = false, features = ["sha2"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { version = "0.10", features = ["oid"] }
+thiserror = { workspace = true }
+url = "2"
+wasm-bindgen = { version = "0.2", optional = true }
+wasm-bindgen-futures = { version = "0.4", optional = true }
+web-sys = { version = "0.3", optional = true, features = [
+    "Credential",
+    "CredentialsContainer",
+    "Headers",
+    "Navigator",
+    "PublicKeyCredential",
+    "Request",
+    "RequestInit",
+    "RequestMode",
+    "Response",
+    "Window",
+] }
+worker = { version = "0.6", optional = true }
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+zeroize = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_cbor = "0.11"
+
+[lints]
+workspace = true

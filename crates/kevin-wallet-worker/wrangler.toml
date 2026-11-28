@@ -1,0 +1,29 @@
+name = "kevin-wallet-edge-staging"
+main = "build/worker/shim.mjs"
+compatibility_date = "2026-11-01"
+workers_dev = true
+send_metrics = false
+
+[build]
+command = "cargo install -q worker-build && worker-build --release --features cloudflare"
+
+[[durable_objects.bindings]]
+name = "WALLET_MAILBOX"
+class_name = "WalletMailbox"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["WalletMailbox"]
+
+[vars]
+ENVIRONMENT = "staging"
+SUBMISSIONS_ENABLED = "false"
+MAX_ENVELOPE_TTL_SECS = "300"
+MAX_REQUEST_BYTES = "81920"
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+
+# Intentionally no routes/custom_domains. Add one only after staging
+# authorization, recipient acknowledgement, and expiry tests pass.
