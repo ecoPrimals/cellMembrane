@@ -43,8 +43,8 @@ const GSC_PROPERTY: &str = "sc-domain:primals.eco";
 
 /// Sitemap URLs to submit/query (derived from PUBLISH_SITES).
 const SITEMAP_URLS: &[&str] = &[
-    "https://sporeprint.primals.eco/sitemap.xml",
     "https://detroit.primals.eco/sitemap.xml",
+    "https://sporeprint.primals.eco/sitemap.xml",
     "https://signal.primals.eco/sitemap.xml",
     "https://tuebor.primals.eco/sitemap.xml",
     "https://hud.primals.eco/sitemap.xml",

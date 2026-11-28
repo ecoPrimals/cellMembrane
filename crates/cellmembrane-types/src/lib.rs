@@ -41,7 +41,9 @@ pub mod config;
 pub mod credentials;
 pub mod cytoplasm;
 pub mod dns;
+pub mod ecosystem;
 pub mod envelope;
+pub mod membrane_time;
 pub mod error;
 pub mod firewall;
 pub mod fleet;
@@ -56,6 +58,7 @@ pub mod signing;
 pub mod sovereign_defense;
 pub mod sync;
 pub mod topology;
+pub mod pi_body;
 pub mod transport;
 pub mod validation;
 pub mod visitor;
@@ -119,6 +122,18 @@ pub use campfire::{
     CampfireStory, ContentDomain, MembraneOp, MirrorMessage, NavigationFlow, PageMirror,
     PagePerspective, StoryKind, StoryTeller, SurfaceMirror, SurfaceShape, TemporalCharacter,
     VisitorArchetype,
+};
+pub use ecosystem::{
+    DiscoveryConfig, HealthCheck, HealthStatus, JsonRpcError, JsonRpcRequest, JsonRpcResponse,
+    SecurityLevel, ServiceInfo,
+};
+/// Ecosystem service status (richer than process::ServiceStatus).
+/// Import via `ecosystem::ServiceStatus` to avoid collision with `process::ServiceStatus`.
+pub use ecosystem::ServiceStatus as EcosystemServiceStatus;
+pub use membrane_time::{EvolutionPressure, MembraneTime, evolution_pressure};
+pub use pi_body::{
+    AutoinducerChannel, BodyRegion, BodyScale, ChimeraPolarity, Glyph, LocalTense, Perceive,
+    PiAgent, Polarity, QuorumPhase, Role, Tense, ThoughtPhase, ThoughtTransit, Wound, WoundSite,
 };
 
 /// Shared serde default for boolean fields that should be `true` when omitted.
