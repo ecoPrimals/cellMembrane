@@ -12,7 +12,7 @@
 //! ```text
 //! Tier 1 (Clear):   [0xEC][protocol_type: u8]        — 2 bytes
 //! Tier 2 (Mito):    [0xED][hmac_tag: [u8; 4]]        — 5 bytes
-//! Tier 3 (Nuclear): [0xEE][encrypted: [u8; 6]]       — 7 bytes
+//! Tier 3 (Nuclear): [0xEE][strict sealed envelope]    — variable length
 //! ```
 //!
 //! # Usage (in a primal's accept loop)
@@ -81,7 +81,8 @@ pub enum SignalResult {
     Clear(u8),
     /// Mito signal detected — caller needs 5 bytes total to validate.
     Mito,
-    /// Nuclear signal detected — caller needs 7 bytes total to decrypt.
+    /// Nuclear signal detected — caller must decode and authenticate the
+    /// variable-length sealed envelope before accepting any payload.
     Nuclear,
     /// No riboCipher signal — legacy or malformed connection.
     NotSignalled,
@@ -112,7 +113,6 @@ pub const fn envelope_len(prefix_byte: u8) -> Option<usize> {
     match prefix_byte {
         prefix::CLEAR => Some(2),
         prefix::MITO => Some(5),
-        prefix::NUCLEAR => Some(7),
         _ => None,
     }
 }
@@ -149,6 +149,14 @@ pub enum AcceptDecision {
         /// Declared protocol type.
         protocol: u8,
     },
+    /// A variable-length Nuclear envelope follows the one-byte tier prefix.
+    ///
+    /// This is not an acceptance of its payload: the caller must strictly
+    /// decode, authenticate, freshness-check, and replay-check the envelope.
+    SealedNuclear {
+        /// Number of tier-prefix bytes consumed before envelope decoding.
+        skip_bytes: usize,
+    },
     /// Connection has no signal — proceed per `UnsignalledPolicy` (legacy fallback).
     Unsignalled,
     /// Connection should be rejected (unknown signal or policy denial).
@@ -177,10 +185,7 @@ pub fn accept_decision(peek_buf: &[u8], policy: UnsignalledPolicy) -> AcceptDeci
             skip_bytes: 5,
             protocol: protocol::JSONRPC,
         },
-        SignalResult::Nuclear => AcceptDecision::Accept {
-            skip_bytes: 7,
-            protocol: protocol::JSONRPC,
-        },
+        SignalResult::Nuclear => AcceptDecision::SealedNuclear { skip_bytes: 1 },
         SignalResult::NotSignalled => {
             if policy.allows_connection() {
                 AcceptDecision::Unsignalled
@@ -225,7 +230,7 @@ mod tests {
     fn envelope_lengths() {
         assert_eq!(envelope_len(prefix::CLEAR), Some(2));
         assert_eq!(envelope_len(prefix::MITO), Some(5));
-        assert_eq!(envelope_len(prefix::NUCLEAR), Some(7));
+        assert_eq!(envelope_len(prefix::NUCLEAR), None);
         assert_eq!(envelope_len(0x00), None);
     }
 

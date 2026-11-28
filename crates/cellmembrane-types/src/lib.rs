@@ -62,6 +62,7 @@ pub mod pi_body;
 pub mod transport;
 pub mod validation;
 pub mod visitor;
+pub mod wallet_envelope;
 pub mod wireguard;
 
 pub use arch::{CpuArch, LinkModel, Platform, TargetOs};
@@ -134,6 +135,13 @@ pub use membrane_time::{EvolutionPressure, MembraneTime, evolution_pressure};
 pub use pi_body::{
     AutoinducerChannel, BodyRegion, BodyScale, ChimeraPolarity, Glyph, LocalTense, Perceive,
     PiAgent, Polarity, QuorumPhase, Role, Tense, ThoughtPhase, ThoughtTransit, Wound, WoundSite,
+};
+pub use wallet_envelope::{
+    DELIVERY_RECEIPT_SCHEMA, DeliveryReceipt, MAX_CAPABILITY_HANDLE_BYTES,
+    MAX_ENVELOPE_LIFETIME_SECS, MAX_FUTURE_SKEW_SECS, MAX_KEY_ID_BYTES, MAX_PROVIDER_BYTES,
+    MAX_RECIPIENT_KEY_ATTESTATION_LIFETIME_SECS, MAX_WALLET_PAYLOAD_BYTES, NUCLEAR_ENVELOPE_SCHEMA,
+    NuclearEnvelope, NuclearEnvelopeMetadata, RECIPIENT_KEY_SCHEMA, RecipientKeyAttestation,
+    WALLET_ENVELOPE_VERSION, WalletEnvelopeValidationError,
 };
 
 /// Shared serde default for boolean fields that should be `true` when omitted.

@@ -33,6 +33,9 @@ getrandom = "0.4"
 hex = "0.4.3"
 base64 = "0.23"
 ring = { version = "0.17", optional = true }
+chacha20poly1305 = "0.10"
+x25519-dalek = { version = "2", features = ["static_secrets", "zeroize"] }
+zeroize = { version = "1", features = ["derive"] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["rt-multi-thread"] }
