@@ -8,6 +8,7 @@
 #![warn(missing_docs)]
 
 mod auth;
+mod authorization;
 mod crypto;
 mod mailbox;
 
@@ -15,6 +16,10 @@ pub use auth::{
     CeremonyStore, OidcConfig, OidcFlowStore, OidcValidation, OwnerPasskey, PasskeyAssertion,
     PasskeyValidation, RsaJwk, SteamBinding, SteamResponse, require_distinct_owner_passkeys,
     validate_oidc_jwt, validate_passkey, validate_steam_response,
+};
+pub use authorization::{
+    AuthorizationState, AuthorizationStateError, CeremonyPurpose, ContinuityRisk, StoredChallenge,
+    StoredOidcFlow, SubmissionGrant, ValidatedOidcSession,
 };
 pub use crypto::{CryptoError, encrypt_wallet, verify_recipient_attestation};
 pub use mailbox::{

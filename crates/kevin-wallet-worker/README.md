@@ -22,11 +22,12 @@ receive wallet plaintext.
 - `SUBMISSIONS_ENABLED=false` is the staging default. It blocks submission and
   does not erase queued ciphertext.
 
-The Worker adapter additionally requires a private edge secret and an
-authorization grant. Those are defense-in-depth routing controls, not user
-authentication. Do not enable submissions until the deployment integration
-mints grants only after the core Okta + passkey checks and atomically persists
-challenge consumption and passkey counters in the Durable Object.
+The Worker adapter mints 60-second, single-use submission grants only after a
+one-time passkey ceremony and fresh server-exchanged Okta authorization code.
+Grants bind the credential, browser session, operation, and SHA-256 digest of
+the exact envelope bytes. Authorization state and counters are persisted as
+one Durable Object value. NorthGate claim/ack uses a separate BearDog authority
+token and never accepts the browser edge secret.
 
 ## Required Cloudflare secrets
 
@@ -34,7 +35,7 @@ Set values with `wrangler secret put NAME`; never place values in this file,
 `wrangler.toml`, source, logs, or CI output.
 
 - `MAILBOX_EDGE_SECRET`
-- `AUTHORIZED_SUBMISSION_GRANT`
+- `BEARDOG_AUTHORITY_TOKEN` (high-entropy pinned NorthGate-only bearer)
 - `OKTA_ISSUER`
 - `OKTA_CLIENT_ID`
 - `OKTA_CLIENT_SECRET`
@@ -42,12 +43,20 @@ Set values with `wrangler secret put NAME`; never place values in this file,
 - `OKTA_REQUIRED_ACR`
 - `OKTA_JWKS_JSON`
 - `OWNER_PASSKEYS_JSON` (exactly two credential IDs, ES256 public keys, counters)
-- `BEARDOG_ED25519_PUBLIC_KEY`
+- `RECIPIENT_KEY_ATTESTATION_JSON` (initial BearDog-signed statement)
+- `BEARDOG_ED25519_PUBLIC_KEY` (base64url, no padding)
+- `WEBAUTHN_ORIGIN`
+- `WEBAUTHN_RP_ID`
 - `STEAM_CLAIMED_ID`, `STEAM_RETURN_TO`, and `STEAM_REALM` if continuity checks
   are enabled
 - `RATE_LIMIT_HMAC_KEY`
 
 No Steam API key is required for OpenID `check_authentication`.
+
+`GET /mailbox/recipient-key` is the only public mailbox metadata endpoint. It
+returns the active BearDog-signed recipient statement for browser-side
+verification and encryption. Rotation requires both current owner passkeys and
+atomically activates only a strictly higher, currently valid epoch.
 
 ## Build and deploy
 
@@ -64,12 +73,10 @@ npx wrangler secret put MAILBOX_EDGE_SECRET
 npx wrangler deploy --env staging
 ```
 
-There is deliberately no production route. Before adding one, complete the
-deployment-specific Okta token-exchange endpoint, persist ceremony state and
-counter updates transactionally, implement recipient claim/ack authentication,
-exercise alarm-driven expiry in Miniflare/staging, and rotate all staging
-secrets. Until then submission remains disabled; this is a deployment blocker,
-not a security feature.
+There is deliberately no production route. Before adding one, exercise the
+authorization and absolute-epoch alarm paths in Miniflare/staging, provision
+the initial two owner keys, pin the NorthGate BearDog authority token, and
+rotate all staging secrets. Until then submission remains disabled.
 
 ## Browser constraints
 
