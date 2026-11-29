@@ -1,8 +1,7 @@
 # cellMembrane reference configuration
-# Wave 151b: sole VPS + identity-based service discovery + config generation
-# golgi (sole VPS): Forgejo, WG hub, relay, depot, NUCLEUS 13 primals, sovereign CI
-# WireGuard mesh: 7-node (golgi .1, sporeGate .2, eastGate .5, flockGate .6, ironGate .7, northGate .8, southGate .9)
-# gate.enroll automates mesh enrollment; pepti decommissioned (Wave 120)
+# eastgate IS the forge. Polaris IS the ingress.
+# golgiBody periplasm revived 2026-11-29 on OVH US (paid outer membrane).
+# cellMembrane IS the golgi — Pure Rust primal.
 
 [membrane]
 name = "membrane-relay"
@@ -12,27 +11,45 @@ topology = "diderm"
 transport = "uds_only"
 
 [membrane.identity]
-family_id = "membrane-alpha"
-gate_id = "nyc-01"
+family_id = "gaia-pi"
+gate_id = "polaris"
 
 [membrane.provider]
-type = "digitalocean"
-region = "nyc1"
-size = "s-1vcpu-2gb"
+type = "hybrid"
+region = "lan+ovh-us"
+notes = "LAN $0/month. OVH US periplasm is the paid outer membrane."
 
-# Sole VPS — consolidated golgi (inner + outer membrane functions)
-[membrane.layers.inner]
-host = "golgi"
+# eastgate IS the forge — Forgejo furnace, DROMEDARY
+[membrane.layers.forge]
+host = "eastGate"
+ssh_alias = "eastgate"
+ip = "192.168.4.103"
+services = ["forgejo", "rss", "dromedary", "hardware-deploy"]
+bond_types = ["covalent"]
+notes = "Forgejo public read via Tor :3000"
+
+# Polaris IS the ingress — pressure UP boundary
+[membrane.layers.ingress]
+host = "polaris"
+ip = "192.168.4.147"
+services = ["nucleus-full", "tor", "ollama", "petaltongue-ingress", "membrane-lens"]
+bond_types = ["covalent", "metallic"]
+notes = "LAN boundary, Tor onion pores"
+
+# golgiBody periplasm — OVH US VPS-1 2027, rebuilt Debian 12 2026-11-29
+[membrane.layers.periplasm]
+host = "golgiBody"
 ssh_alias = "golgi"
-ip = "golgi.primals.eco"
-size = "s-1vcpu-2gb"
-services = ["forgejo", "nucleus-primals", "knot-dns", "btsp-auth", "caddy-tls", "turn-relay", "rustdesk", "wan-depot"]
-bond_types = ["covalent", "metallic", "ionic"]
-
-# Peptidoglycan layer (composition concept — not a physical host)
-# pepti node decommissioned Wave 120; build role → sporeGate sovereign CI
-# Retained as K-Derm layer reference (see MEMBRANE_COMPOSITION_MODEL.md)
-# [membrane.layers.peptidoglycan]  # DECOMMISSIONED
+provider = "ovh-us"
+name = "vps-011cafea.vps.ovh.us"
+ip = "40.160.96.29"
+ipv6 = "2604:2dc0:101:200::4d13"
+region = "US-EAST-VA-2"
+os = "Debian 12"
+ssh_key = "golgiEntry"
+services = ["signal", "relay", "surface"]
+bond_types = ["ionic"]
+notes = "periplasm + outer membrane. Storage addon later. ovh.ck re-enroll before 2026-12-29."
 
 [membrane.channels.signal]
 enabled = true
@@ -62,9 +79,10 @@ interactive_proxy = "gate"
 [membrane.channels.surface.git]
 enabled = true
 domain = "git.primals.eco"
-role = "golgiBody"
+role = "eastGate"
 backend = "forgejo"
 backend_port = 3000
+backend_host = "192.168.4.103"
 ssh_port = 2222
 
 [membrane.credentials]

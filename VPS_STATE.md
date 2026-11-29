@@ -1,5 +1,7 @@
 # VPS State Snapshot
 
+**CURRENT (2026-11-29):** OVH US periplasm `golgiBody` — `vps-011cafea.vps.ovh.us` `40.160.96.29` Debian 12, SSH `debian` + `golgiEntry`. Channels Signal/Relay/Surface dirs at `/opt/membrane`. Storage addon later. `ovh.ck` re-enroll before 2026-12-29. Fossil below is the destroyed DigitalOcean nucleus.
+
 **Last updated:** 2026-08-13 (Wave 157k deep debt sweep: I/O visibility + dead code purge + arch legacy extraction)
 **Deployed composition:** Full NUCLEUS (Wave 61→118) — 13 primals + 4 symbiotic + federation + WAN depot + sandbox/canary pipeline
 **VPS transport:** UDS + federation TCP :7700 — NUCLEUS primals on Unix domain sockets, Songbird federation on TCP for cross-gate mesh
