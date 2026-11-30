@@ -9,6 +9,7 @@ fn provider_type_display_all() {
     assert_eq!(format!("{}", ProviderType::BareMetal), "bare_metal");
     assert_eq!(format!("{}", ProviderType::GateLocal), "gate_local");
     assert_eq!(format!("{}", ProviderType::Custom), "custom");
+    assert_eq!(format!("{}", ProviderType::Hybrid), "hybrid");
 }
 
 #[test]

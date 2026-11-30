@@ -28,17 +28,16 @@ fn parse_reference_membrane_toml() {
 fn parse_identity_from_toml() {
     let config = MembraneConfig::load(Path::new("../../membrane.toml")).unwrap();
     let identity = config.identity.expect("identity should be present");
-    assert_eq!(identity.family_id, "membrane-alpha");
-    assert_eq!(identity.gate_id.as_deref(), Some("nyc-01"));
+    assert_eq!(identity.family_id, "gaia-pi");
+    assert_eq!(identity.gate_id.as_deref(), Some("polaris"));
 }
 
 #[test]
 fn parse_provider_from_toml() {
     let config = MembraneConfig::load(Path::new("../../membrane.toml")).unwrap();
     let provider = config.provider.expect("provider should be present");
-    assert_eq!(provider.provider_type, ProviderType::DigitalOcean);
-    assert_eq!(provider.region.as_deref(), Some("nyc1"));
-    assert_eq!(provider.size.as_deref(), Some("s-1vcpu-2gb"));
+    assert_eq!(provider.provider_type, ProviderType::Hybrid);
+    assert_eq!(provider.region.as_deref(), Some("lan+ovh-us"));
 }
 
 #[test]
