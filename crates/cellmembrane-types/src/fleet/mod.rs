@@ -9,11 +9,13 @@
 pub mod posture;
 pub mod antibody;
 pub mod opsonize;
+pub mod sort;
 pub mod welcome;
 
 pub use posture::*;
 pub use antibody::*;
 pub use opsonize::*;
+pub use sort::{CleanAction, FleetProfile, FleetSort, SortClass, classify_fleet, clean_action};
 pub use welcome::*;
 
 #[cfg(test)]

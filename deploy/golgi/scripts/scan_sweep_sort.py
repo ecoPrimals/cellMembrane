@@ -115,6 +115,11 @@ def journal_append(subdir, entry):
 # ═══════════════════════════════════════════════════════════════
 
 def fleet_sort():
+    """Read antibodies and write fleet-sort.json.
+
+    The class and profile ladder is `cellmembrane_types::fleet::classify_fleet`.
+    This function is the runner. The decision is the Rust one.
+    """
     if not ANTIBODIES.exists():
         return {"total_entities": 0, "sort_classes": {}, "profiles": {}, "entities": {}}
 

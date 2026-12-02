@@ -111,8 +111,9 @@ pub use topology::{
 pub use transport::{ENV_TRANSPORT_ENDPOINT, TransportEndpoint};
 pub use validation::{Report, ReportEntry, Severity};
 pub use fleet::{
-    DeceptionSignals, DefensePosture, FleetAntibody, FleetObservation, PathPattern,
-    TimingSignature, TrustDescriptor, UaFingerprint, DEFAULT_FORGIVE_WINDOW_SECS,
+    CleanAction, DeceptionSignals, DefensePosture, FleetAntibody, FleetObservation, FleetProfile,
+    FleetSort, PathPattern, SortClass, TimingSignature, TrustDescriptor, UaFingerprint,
+    classify_fleet, clean_action, DEFAULT_FORGIVE_WINDOW_SECS,
 };
 pub use visitor::{
     PROBE_PREFIXES, SESSION_WINDOW_SECS, VELOCITY_THRESHOLD, VELOCITY_WINDOW_SECS, Symbiosis,
