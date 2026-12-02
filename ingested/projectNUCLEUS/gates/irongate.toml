@@ -1,0 +1,122 @@
+# Gate: ironGate — Agentic Development + Composition Validation
+#
+# First gate bootstrapped from zero via plasmidBin.
+# Nest Atomic + ToadStool validated 2026-05-04 with 235+ checks passing.
+# Provenance pipeline elevated same day — full DAG/ledger/braid chain.
+# Phase 59 absorption 2026-05-06: 13/13 BTSP Phase 3 AEAD, Wire L3, 5-tier discovery.
+# GPU reconciled 2026-05-15: RTX 5070 (Blackwell SM120), was stale 4070 reference.
+# Membrane + network sections added 2026-05-15.
+
+[gate]
+name = "irongate"
+role = "Agentic development, composition validation, clean deploys"
+location = "Sovereign cluster — LAN"
+bonding = "covalent"
+secure_by_default = true
+
+[hardware]
+cpu = "Intel i9-14900K"
+cores = 24
+threads = 32
+gpu_display = "NVIDIA RTX 5070"
+gpu_arch = "Blackwell SM120"
+gpu_vram_gb = 12
+ram_gb = 96
+ram_type = "DDR5"
+storage_tb = 3.6
+storage_type = "NVMe"
+os = "Pop!_OS 22.04"
+
+[network]
+lan_speed = "1G"
+wan_speed = "1G"
+interface = "Cat6e ethernet"
+ten_g_nic = false
+ten_g_ready = false
+nuc_p2p = "10.99.0.0/30 (USB-C to NUC M6)"
+
+[membrane]
+role = "intracellular"
+bonding_to_vps = "covalent (SSH key)"
+# SSOT: MEMBRANE_VPS_IP in deploy/nucleus_config.sh
+# vps_ip: read from MEMBRANE_VPS_IP env (SSOT: deploy/nucleus_config.sh)
+tls_surface = "membrane.primals.eco"
+telemetry = "nucleus-deploy telemetry (15-min cron)"
+membrane_model = "gen4/architecture/SOVEREIGN_HPC_EVOLUTION.md"
+
+[composition]
+atomic = "nest+toadstool"
+primals = [
+    "beardog", "songbird", "skunkbat",
+    "toadstool", "barracuda", "coralreef",
+    "nestgate",
+    "rhizocrypt", "loamspine", "sweetgrass",
+    "squirrel", "petaltongue", "biomeos",
+]
+fragment = "nest_atomic + node_atomic_compute"
+
+# Phase 59 canonical TCP fallback ports (Tier 5 discovery)
+# Wave 56: VPS deployments use --uds-only (zero TCP ports). These are desktop/debug defaults.
+[ports]
+beardog = 9100
+songbird = 9200
+skunkbat = 9140
+squirrel = 9300
+toadstool = 9400
+nestgate = 9500
+rhizocrypt = 9601
+loamspine = 9700
+coralreef = 9730
+barracuda = 9740
+sweetgrass = 9850
+petaltongue = 9900
+primalspring = 9990
+
+[identity]
+family_name = "irongate-sovereign"
+family_id = "9b32f3a8"
+node_id = "irongate"
+family_seed_path = "~/.config/biomeos/family/.beacon.seed"
+
+[validation]
+date = "2026-08-10"
+rust_unit_tests = 960
+rust_unit_tests_failed = 0
+darkforest_checks = 267
+darkforest_gate_checks = 33
+membrane_checks = 21
+shadow_pass = 6
+shadow_fail = 0
+provenance_trio_pass = 10
+workloads_dispatched = 10
+provenance_events = 24
+provenance_braid = "urn:braid:292ebbcf8f02561aaa6c67b532ebbefc14c32192cf3dfb733ce81e45fba50f9e"
+binary_generation = "157e"
+primals_alive = "12/13"
+biome_yaml_checks = 29
+biome_yaml_pass = true
+
+[upstream]
+primalspring_wave = "157g"
+primalspring_version = "v0.9.39"
+primalspring_scenarios = 197
+primalspring_lib_tests = 1080
+primalspring_known_debt = 0
+btsp_phase = 3
+wire_standard = "L3"
+primals_converged = "12/13"
+discovery_tiers = 5
+vps_standard = "uds-only"
+cell_graphs_consumed = true
+absorption_date = "2026-08-10"
+
+[gossip]
+tcp_7800_reachable = ["10.13.37.2", "10.13.37.5", "10.13.37.10"]
+tcp_7800_unreachable = ["10.13.37.1", "10.13.37.11"]
+swarmvine_peers_set = true
+mesh_relay_pending = true
+
+[enmesh]
+toadstool_status = "depot binary exits after startup (primal team issue)"
+biome_yaml = "gates/biome-irongate.yaml"
+workload_dispatch_tomls = 43

@@ -1,0 +1,127 @@
+# Gate: westGate — Sovereign Scientific Data NAS
+#
+# 50.7 TB ZFS raidz1 pool (5×14 TB OOS14000G) + 2 TB SSD cache + 1.8 TB NVMe boot.
+# Data estate: 153 datasets, 3.21 TB used, 47.5 TB free.
+# Provenance trio LIVE: nestGate CAS + rhizoCrypt DAG + loamSpine + sweetGrass + bearDog.
+# NUCLEUS tower: 14/14 HEALTHY (13 primals + biomeOS neural-api), v4.57.
+# Ryzen 7 5700X (8C/16T), 64 GB DDR4, RTX 3070 (8 GB).
+# Role: sovereign data root for 4 science springs — grab once, serve forever.
+# Phase 4 UNBLOCKED: nucleus attach available, GPS data converted.
+# Updated 2026-08-04 PM.
+
+[gate]
+name = "westgate"
+role = "Data NAS — sovereign scientific data root"
+location = "Sovereign cluster — LAN"
+bonding = "covalent"
+secure_by_default = true
+
+[hardware]
+cpu = "AMD Ryzen 7 5700X"
+cores = 8
+threads = 16
+gpu_display = "NVIDIA GeForce RTX 3070"
+gpu_arch = "Ampere GA104"
+gpu_vram_gb = 8
+ram_gb = 64
+ram_type = "DDR4"
+storage_pool_tb = 63.7
+storage_pool_layout = "raidz1 (5× OOS14000G 14 TB)"
+storage_pool_used_tb = 3.21
+storage_pool_free_tb = 47.5
+storage_cache = "CT2000BX500SSD1 (2 TB SSD, ZFS L2ARC)"
+storage_boot = "NVMe 1.8 TB (Pop!_OS root)"
+zfs_pool_name = "nestgate"
+zfs_health = "ONLINE, 0 errors"
+os = "Pop!_OS 22.04 LTS"
+
+[network]
+lan_speed = "1G"
+wan_speed = "1G fiber"
+interface = "enp4s0 (1G, UP)"
+
+[membrane]
+role = "intracellular"
+bonding_to_vps = "covalent (SSH key)"
+socket_dir = "/run/user/1000/membrane"
+socket_count = 25
+
+[composition]
+atomic = "nest_atomic + full_tower"
+primals = [
+    "beardog", "songbird",
+    "nestgate",
+    "rhizocrypt", "loamspine", "sweetgrass",
+    "barracuda", "coralreef", "toadstool",
+    "squirrel", "petaltongue",
+]
+fragment = "Full tower with provenance trio + compute + render + agent dispatch"
+
+[composition.services]
+nestgate = { socket = "nestgate-westgate-tower-155f.sock", role = "CAS content-addressed storage" }
+rhizocrypt = { socket = "rhizocrypt-westgate-tower-155f.sock", role = "Ephemeral DAG (provenance trio)" }
+loamspine = { socket = "loamspine-westgate-tower-155f.sock", role = "Permanent ledger (provenance trio)" }
+sweetgrass = { socket = "sweetgrass-westgate-tower-155f.sock", role = "Attribution braids (provenance trio)" }
+beardog = { socket = "beardog-westgate-tower-155f.sock", role = "Ed25519 crypto (provenance trio)" }
+barracuda = { socket = "barracuda-westgate-tower-155f.sock", role = "GPU math primitives" }
+coralreef = { socket = "coralreef-westgate-tower-155f.sock", role = "Shader compilation" }
+toadstool = { socket = "toadstool-westgate-tower-155f.sock", role = "Compute dispatch" }
+squirrel = { socket = "squirrel-westgate-tower-155f.sock", role = "Agent dispatch (G18)" }
+petaltongue = { socket = "petaltongue-westgate-tower-155f.sock", role = "Visualization / UI render" }
+songbird = { socket = "songbird-westgate-tower-155f.sock", role = "Mesh transport" }
+neural_api = { socket = "neural-api-westgate-tower-155f.sock", role = "biomeOS capability routing", version = "4.57.0" }
+btsp = { socket = "btsp-westgate-tower-155f.sock", role = "Trust protocol" }
+
+[identity]
+family_name = "irongate-sovereign"
+family_id = "9b32f3a8"
+node_id = "westgate"
+family_seed_path = "~/.config/biomeos/family/.beacon.seed"
+
+[science]
+primary_domains = ["tideGlass", "wetSpring", "groundSpring", "airSpring"]
+capabilities = [
+    "50.7 TB ZFS raidz1 (5×14 TB, 47.5 TB free)",
+    "Content-addressed blob storage (nestGate CAS, 135 GB pool)",
+    "Full provenance trio LIVE (canonical pipeline: 43/s sustained)",
+    "153 datasets across 17+ scientific domains",
+    "ZFS snapshots (instant dataset versioning)",
+    "SSD L2ARC cache for hot dataset reads",
+    "Neural API routing for spring consumers (v4.57)",
+    "nucleus attach available (cell boot UNBLOCKED)",
+    "GPS data converted (11 JSON, 103 MB CAS-ingested)",
+]
+workloads = [
+    "tideGlass: GPS drug repurposing (519 GB LINCS + ChEMBL + TCGA + PDB + AlphaFold)",
+    "wetSpring: sovereign metagenomics (267 GB SRA FASTQ, Pfam, InterPro)",
+    "airSpring: precision agriculture (NOAA + USDA + EPA, 3.6 GB shared env data)",
+    "groundSpring: measurement science (NOAA + IRIS shared env data)",
+    "AlphaFold bulk download: 190K/246M done, 56/s, trailer braiding at 43/s",
+    "Cross-gate data serving via songBird mesh (Phase 5)",
+]
+
+[science.data_estate]
+datasets = 153
+total_used_tb = 3.21
+cas_pool_gb = 135
+domains = 17
+provenance_pipeline = "canonical (CAS + batch DAG, session-level spine commit)"
+provenance_rate = "43/s sustained"
+convergence_tool = "convergence_check.py"
+convergence_status = "0 CONVERGED, 5 CAS-ONLY, 89 PARTIAL, 32 PRIMORDIAL, 21 EMPTY"
+gps_data = "CONVERTED (11 JSON, 103 MB CAS-ingested)"
+
+[science.cell_graphs]
+tideglass = "gardens/tideGlass/graphs/cells/tideglass_cell.toml"
+airspring = "springs/primalSpring/graphs/cells/airspring_cell.toml"
+groundspring = "springs/primalSpring/graphs/cells/groundspring_cell.toml"
+wetspring = "springs/primalSpring/graphs/cells/wetspring_cell.toml"
+
+[network.lan]
+ip = "192.168.4.149/22"
+interface = "enp4s0"
+tower_atomic_ready = true
+wireguard_active = false
+
+thermal_zone = "basement (passive cooling)"
+thermal_preference = "always-on (65W TDP CPU, idle GPU)"

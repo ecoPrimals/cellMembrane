@@ -1,0 +1,20 @@
+# Template: paths below are for the active gate. gate_provision.sh
+# rewrites User/Group and paths when installing on replicas.
+[Unit]
+Description=Static Observer Surface (pre-rendered notebook HTML)
+After=network.target
+Documentation=https://github.com/sporeGarden/projectNUCLEUS
+
+[Service]
+Type=simple
+User=voila
+Group=voila
+EnvironmentFile=-/etc/projectnucleus/gate.env
+Environment=ABG_SHARED=${GATE_HOME}/shared/abg
+ExecStart=${GATE_HOME}/miniforge3/envs/jupyterhub/bin/python3 \
+    ${GATE_HOME}/Development/ecoPrimals/gardens/projectNUCLEUS/deploy/observer_server.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

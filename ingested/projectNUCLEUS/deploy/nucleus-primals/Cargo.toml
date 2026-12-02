@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+[package]
+name = "nucleus-primals"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Shared primal registry — single source of truth for slug/env/port mappings"
+
+[lints]
+workspace = true

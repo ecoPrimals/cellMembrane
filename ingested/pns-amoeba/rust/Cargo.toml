@@ -1,0 +1,18 @@
+[package]
+name = "gate-enumerate"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Self-enumeration tool — every gate knows its own silicon"
+
+[[bin]]
+name = "gate-enumerate"
+path = "src/main.rs"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = "1"
+blake3 = { workspace = true }
+anyhow = { workspace = true }
+clap = { workspace = true }

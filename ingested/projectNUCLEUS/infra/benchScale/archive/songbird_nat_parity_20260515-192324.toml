@@ -1,0 +1,13 @@
+# Songbird NAT Relay Probe — 20260515-192324
+# Generated: 2026-05-15T19:23:29Z
+
+[metadata]
+mode = "relay_probe"
+turn_server = "[RELAY_PUBLIC]:3478"
+samples = 5
+generated_at = "2026-05-15T19:23:29Z"
+
+[relay]
+reachable_count = 5
+total_probes = 5
+reachable_pct = 100
