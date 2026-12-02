@@ -85,8 +85,7 @@ pub async fn publish_gate_heads(
     repos: &[(&str, &crate::manifest::RepoEntry)],
 ) -> Result<()> {
     let gate = resolve_gate_name(root).await;
-    let heads_dir = root
-        .join(cellmembrane_types::service::INFRA_WATERING_HOLE)
+    let heads_dir = cellmembrane_types::service::watering_hole_dir(root)
         .join("heads");
 
     tokio::fs::create_dir_all(&heads_dir).await?;
@@ -142,7 +141,7 @@ pub async fn auto_commit_gate_heads(
     root: &Path,
     repos: &[(&str, &crate::manifest::RepoEntry)],
 ) -> Result<()> {
-    let wh_dir = root.join(cellmembrane_types::service::INFRA_WATERING_HOLE);
+    let wh_dir = cellmembrane_types::service::watering_hole_dir(root);
     if !wh_dir.join(".git").exists() {
         return Err(ShadowError::config(
             "wateringHole not a git repo — cannot auto-commit heads",
@@ -322,8 +321,7 @@ async fn git_rev_parse_tree(repo_dir: &Path) -> Result<String> {
 /// This is the canonical source — do not duplicate.
 #[must_use]
 pub(crate) fn current_wave(workspace_root: &Path) -> u32 {
-    let path = workspace_root
-        .join(cellmembrane_types::service::INFRA_WATERING_HOLE)
+    let path = cellmembrane_types::service::watering_hole_dir(workspace_root)
         .join("wave.toml");
     let Ok(content) = std::fs::read_to_string(&path) else {
         return 0;

@@ -22,8 +22,7 @@ use crate::error::Result;
 /// Returns `ShadowError::Io` if the file is missing, or `ShadowError::Toml`
 /// if parsing fails.
 pub(crate) fn load_topology_map(workspace_root: &Path) -> Result<TopologyMap> {
-    let path = workspace_root
-        .join(cellmembrane_types::service::INFRA_WATERING_HOLE)
+    let path = cellmembrane_types::service::watering_hole_dir(workspace_root)
         .join(cellmembrane_types::service::TOPOLOGY_MAP_FILENAME);
     let contents = std::fs::read_to_string(&path)?;
     parse_topology_map(&contents)

@@ -289,8 +289,7 @@ pub struct PotentialHealth {
 
 #[must_use]
 pub(super) fn impulses_dir(workspace_root: &Path) -> PathBuf {
-    workspace_root
-        .join(cellmembrane_types::service::INFRA_WATERING_HOLE)
+    cellmembrane_types::service::watering_hole_dir(workspace_root)
         .join("impulses")
 }
 

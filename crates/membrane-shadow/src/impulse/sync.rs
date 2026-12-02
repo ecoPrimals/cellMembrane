@@ -122,7 +122,7 @@ pub async fn post_sync_diverge(
     let toml_str = toml::to_string_pretty(&impulse)?;
     crate::atomic_write_async(&filepath, toml_str.as_bytes()).await?;
 
-    let wh_dir = workspace_root.join(cellmembrane_types::service::INFRA_WATERING_HOLE);
+    let wh_dir = cellmembrane_types::service::watering_hole_dir(workspace_root);
     let push = crate::git_ops::add_commit_push(
         &wh_dir,
         &format!("impulses/active/{filename}"),

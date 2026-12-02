@@ -170,8 +170,7 @@ pub struct WeaveArgs<'a> {
 // ── Path Helpers ──────────────────────────────────────────────────────────
 
 fn context_dir(workspace_root: &Path) -> PathBuf {
-    workspace_root
-        .join(cellmembrane_types::service::INFRA_WATERING_HOLE)
+    cellmembrane_types::service::watering_hole_dir(workspace_root)
         .join("context")
 }
 
@@ -282,7 +281,7 @@ pub async fn weave(workspace_root: &Path, args: &WeaveArgs<'_>) -> Result<Contex
 
     let slug = project_slug(args.project);
     let rel_path = format!("context/{}/{slug}.toml", gate_id.name);
-    let wh_dir = workspace_root.join(cellmembrane_types::service::INFRA_WATERING_HOLE);
+    let wh_dir = cellmembrane_types::service::watering_hole_dir(workspace_root);
     git_add_commit_push(
         &wh_dir,
         &rel_path,
@@ -406,7 +405,7 @@ pub async fn clear(
     }
 
     if !cleared.is_empty() {
-        let wh_dir = workspace_root.join(cellmembrane_types::service::INFRA_WATERING_HOLE);
+        let wh_dir = cellmembrane_types::service::watering_hole_dir(workspace_root);
         let msg = format!("[context] clear {} expired braid(s)", cleared.len());
         git_add_all_commit_push(&wh_dir, &msg).await?;
     }

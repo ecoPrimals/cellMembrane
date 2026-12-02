@@ -120,8 +120,7 @@ pub(super) fn is_fully_acked_with_externals(
 
 /// Load external ack files for a given impulse ID from `impulses/acks/`.
 pub(super) fn load_external_acks(workspace_root: &Path, impulse_id: &str) -> Vec<ImpulseAck> {
-    let acks_dir = workspace_root
-        .join(cellmembrane_types::service::INFRA_WATERING_HOLE)
+    let acks_dir = cellmembrane_types::service::watering_hole_dir(workspace_root)
         .join("impulses/acks");
     if !acks_dir.exists() {
         return vec![];

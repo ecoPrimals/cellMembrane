@@ -96,7 +96,7 @@ pub async fn post(workspace_root: &Path, args: &PostArgs<'_>) -> Result<ImpulseF
     let toml_str = toml::to_string_pretty(&impulse)?;
     crate::atomic_write_async(&filepath, toml_str.as_bytes()).await?;
 
-    let wh_dir = workspace_root.join(cellmembrane_types::service::INFRA_WATERING_HOLE);
+    let wh_dir = cellmembrane_types::service::watering_hole_dir(workspace_root);
     let push = crate::git_ops::add_commit_push(
         &wh_dir,
         &format!("impulses/active/{filename}"),
@@ -251,7 +251,7 @@ pub async fn ack(workspace_root: &Path, impulse_id: &str, note: &str) -> Result<
     // Also append to in-memory representation for return value
     impulse.acks.push(ack_entry);
 
-    let wh_dir = workspace_root.join(cellmembrane_types::service::INFRA_WATERING_HOLE);
+    let wh_dir = cellmembrane_types::service::watering_hole_dir(workspace_root);
     let push = crate::git_ops::add_commit_push(
         &wh_dir,
         &format!("impulses/acks/{ack_filename}"),
@@ -328,7 +328,7 @@ pub async fn archive(workspace_root: &Path) -> Result<Vec<String>> {
     .map_err(|e| ShadowError::Io(std::io::Error::other(format!("archive task panicked: {e}"))))??;
 
     if !archived.is_empty() {
-        let wh_dir = workspace_root.join(cellmembrane_types::service::INFRA_WATERING_HOLE);
+        let wh_dir = cellmembrane_types::service::watering_hole_dir(workspace_root);
         let msg = format!(
             "impulse archive: {} discharged → wave{wave}",
             archived.len()

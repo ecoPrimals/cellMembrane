@@ -101,9 +101,14 @@ fn write_report(name: &str, report: &Value) {
 
 fn report_dir() -> std::path::PathBuf {
     if let Ok(root) = std::env::var("ECOPRIMALS_ROOT") {
-        return std::path::PathBuf::from(root).join("infra/wateringHole/experiments");
+        return cellmembrane_types::service::watering_hole_dir(std::path::Path::new(&root))
+            .join("experiments");
     }
     if let Ok(home) = std::env::var("HOME") {
+        let forge = std::path::PathBuf::from(&home).join("Development/FORGE");
+        if forge.join("ecoPrimals/wateringHole").is_dir() {
+            return forge.join("ecoPrimals/wateringHole/experiments");
+        }
         let p = std::path::PathBuf::from(home)
             .join("Development/ecoPrimals/infra/wateringHole/experiments");
         return p;

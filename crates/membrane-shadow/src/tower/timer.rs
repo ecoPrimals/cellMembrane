@@ -591,7 +591,9 @@ async fn systemctl_is_active(unit: &str) -> bool {
 
 fn resolve_shadow_output_dir() -> Result<PathBuf> {
     let root = crate::resolve_workspace_root()?;
-    Ok(root.join("springs/primalSpring/benchScale/tower_shadow"))
+    let canonical = root.join("syntheticChemistry/primalSpring/benchScale/tower_shadow");
+    let legacy = root.join("springs/primalSpring/benchScale/tower_shadow");
+    Ok(if canonical.is_dir() { canonical } else { legacy })
 }
 
 async fn count_json_files(dir: &Path) -> usize {

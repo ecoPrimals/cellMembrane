@@ -125,8 +125,7 @@ pub(crate) fn persist_rootpulse_session(wave_id: u32, gate: &str, session_id: &s
     let Ok(root) = crate::temporal::resolve_workspace_root() else {
         return;
     };
-    let state_path = root
-        .join(cellmembrane_types::service::INFRA_WATERING_HOLE)
+    let state_path = cellmembrane_types::service::watering_hole_dir(root)
         .join(".rootpulse_state.toml");
     let content = format!(
         "# Last rootpulse commit — auto-generated, do not edit\n\
@@ -148,8 +147,7 @@ pub(crate) fn persist_rootpulse_session(wave_id: u32, gate: &str, session_id: &s
 /// Load the last rootpulse session ID from gate-local state.
 pub(crate) fn load_rootpulse_session() -> Option<String> {
     let root = crate::temporal::resolve_workspace_root().ok()?;
-    let state_path = root
-        .join(cellmembrane_types::service::INFRA_WATERING_HOLE)
+    let state_path = cellmembrane_types::service::watering_hole_dir(root)
         .join(".rootpulse_state.toml");
     let contents = std::fs::read_to_string(&state_path).ok()?;
     let table: toml::Table = contents.parse().ok()?;

@@ -106,13 +106,18 @@ pub use error::{Result, ShadowError, ShadowOutcome};
 /// 1. `ECOPRIMALS_ROOT` env var (validated by workspace marker)
 /// 2. Walk up from current executable looking for workspace markers
 ///
-/// Recognized markers: `primals/`, `infra/`, `gardens/`, `.ecoprimals`
-/// This supports both full development workspaces and sparse VPS deployments.
+/// Recognized markers: an org directory (`ecoPrimals/`, `syntheticChemistry/`,
+/// `protoKarya/`, `sporeGarden/`), or the older `primals/`, `infra/`, `gardens/`,
+/// or a `.ecoprimals` file. A gate that still has the old folders still resolves.
 pub fn resolve_workspace_root() -> Result<std::path::PathBuf> {
     use std::path::{Path, PathBuf};
 
     fn is_workspace(p: &Path) -> bool {
-        p.join("primals").exists()
+        p.join("ecoPrimals").exists()
+            || p.join("syntheticChemistry").exists()
+            || p.join("protoKarya").exists()
+            || p.join("sporeGarden").exists()
+            || p.join("primals").exists()
             || p.join("infra").exists()
             || p.join("gardens").exists()
             || p.join(".ecoprimals").exists()

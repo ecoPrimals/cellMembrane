@@ -31,7 +31,23 @@ pub const DEFAULT_TLS_CERT_DIR: &str = "/etc/membrane/tls";
 pub const DEFAULT_ECOPRIMALS_ROOT: &str = "/opt/ecoPrimals";
 
 /// Infra path fragment for the shared coordination layer (`wateringHole`).
+/// Gates that have not moved still keep this folder. The forge path is
+/// `ecoPrimals/wateringHole`, chosen by [`watering_hole_dir`].
 pub const INFRA_WATERING_HOLE: &str = "infra/wateringHole";
+
+/// The wateringHole directory under a workspace root.
+/// The forge lays it at `ecoPrimals/wateringHole`. A gate that still has
+/// `infra/wateringHole` keeps that one.
+#[must_use]
+pub fn watering_hole_dir(root: &std::path::Path) -> std::path::PathBuf {
+    let canonical = root.join("ecoPrimals").join("wateringHole");
+    if canonical.is_dir() {
+        canonical
+    } else {
+        root.join(INFRA_WATERING_HOLE)
+    }
+}
+
 
 /// Filename for the physical network topology map in the wateringHole.
 pub const TOPOLOGY_MAP_FILENAME: &str = "TOPOLOGY_MAP.toml";

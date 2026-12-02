@@ -43,8 +43,7 @@ impl EcosystemManifest {
     /// Looks at `infra/wateringHole/ecosystem_manifest.toml`.
     #[must_use]
     pub fn find_in_workspace(workspace_root: &Path) -> Option<PathBuf> {
-        let path = workspace_root
-            .join(cellmembrane_types::service::INFRA_WATERING_HOLE)
+        let path = cellmembrane_types::service::watering_hole_dir(workspace_root)
             .join("ecosystem_manifest.toml");
         path.exists().then_some(path)
     }

@@ -13,7 +13,11 @@
 #   - Blockers: what's preventing progress
 #   - Notes: standing directives and context
 
-if [ -x "./gardens/cellMembrane/target/release/membrane" ]; then
+if [ -x "./protoKarya/cellMembrane/target/release/membrane" ]; then
+  MEMBRANE_BIN="./protoKarya/cellMembrane/target/release/membrane"
+elif [ -x "./protoKarya/cellMembrane/target/debug/membrane" ]; then
+  MEMBRANE_BIN="./protoKarya/cellMembrane/target/debug/membrane"
+elif [ -x "./gardens/cellMembrane/target/release/membrane" ]; then
   MEMBRANE_BIN="./gardens/cellMembrane/target/release/membrane"
 elif [ -x "./gardens/cellMembrane/target/debug/membrane" ]; then
   MEMBRANE_BIN="./gardens/cellMembrane/target/debug/membrane"
@@ -22,7 +26,7 @@ else
 fi
 
 if [ ! -x "$MEMBRANE_BIN" ]; then
-  echo '{"additional_context": "membrane binary not found — run cargo build --bin membrane in gardens/cellMembrane"}'
+  echo '{"additional_context": "membrane binary not found — run cargo build --bin membrane in protoKarya/cellMembrane"}'
   exit 0
 fi
 
