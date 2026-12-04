@@ -24,6 +24,8 @@ pub enum ProviderType {
     GateLocal,
     /// User-provided provisioning; membrane only handles deploy.
     Custom,
+    /// LAN forge + paid periplasm together. Not one cloud API.
+    Hybrid,
 }
 
 impl fmt::Display for ProviderType {
@@ -34,6 +36,7 @@ impl fmt::Display for ProviderType {
             Self::BareMetal => write!(f, "bare_metal"),
             Self::GateLocal => write!(f, "gate_local"),
             Self::Custom => write!(f, "custom"),
+            Self::Hybrid => write!(f, "hybrid"),
         }
     }
 }
@@ -111,7 +114,7 @@ impl ProviderConfig {
             ProviderType::DigitalOcean | ProviderType::Hetzner | ProviderType::Custom => {
                 SubstrateProfile::VpsFieldMouse
             }
-            ProviderType::BareMetal => SubstrateProfile::RemoteCovalent,
+            ProviderType::BareMetal | ProviderType::Hybrid => SubstrateProfile::RemoteCovalent,
             ProviderType::GateLocal => SubstrateProfile::GateLocal,
         }
     }

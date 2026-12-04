@@ -50,6 +50,10 @@ const SITEMAP_URLS: &[&str] = &[
     "https://hud.primals.eco/sitemap.xml",
 ];
 
+/// nestgate.io is its own GSC URL-prefix property — never sc-domain:primals.eco.
+const NESTGATE_GSC: &str = "https://nestgate.io/";
+const NESTGATE_SITEMAP: &str = "https://nestgate.io/sitemap.xml";
+
 /// Configuration for a single site's SEO (IndexNow + sitemap).
 pub struct SiteConfig {
     /// Hostname (e.g. "detroit.primals.eco").

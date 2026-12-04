@@ -5,6 +5,7 @@
 use super::{MIN_CUTOVER_GATE_DAYS, MembraneConfig};
 use crate::composition::MembraneComposition;
 use crate::envelope::EnvelopeTopology;
+use crate::provider::ProviderType;
 use crate::service::TransportMode;
 use crate::validation::Report;
 
@@ -151,6 +152,7 @@ impl MembraneConfig {
             if provider.requires_ssh()
                 && provider.host.is_none()
                 && !provider.supports_provisioning()
+                && !matches!(provider.provider_type, ProviderType::Hybrid)
             {
                 report.fail("provider.host", "Bare metal provider requires host address");
             }

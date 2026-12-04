@@ -329,6 +329,18 @@ pub async fn submit_sitemap(client: &GscClient) -> Result<String> {
             Err(e) => results.push(format!("FAILED: {sm_url} — {e}")),
         }
     }
+    let ng_prop = urlencod(super::NESTGATE_GSC);
+    let ng_sm = urlencod(super::NESTGATE_SITEMAP);
+    let ng_url = format!("{GSC_API_BASE}/webmasters/v3/sites/{ng_prop}/sitemaps/{ng_sm}");
+    match http
+        .put(&ng_url)
+        .header("Authorization", &format!("Bearer {}", client.access_token))
+        .send()
+        .await
+    {
+        Ok(_) => results.push("submitted: https://nestgate.io/sitemap.xml".into()),
+        Err(e) => results.push(format!("FAILED: nestgate.io sitemap — {e}")),
+    }
 
     Ok(results.join("; "))
 }
